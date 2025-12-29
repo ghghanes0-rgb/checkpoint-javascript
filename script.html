@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Functions Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 8px;
+            width: 100%;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 5px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .result {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>JavaScript Functions Playground</h1>
+
+<!-- STRING FUNCTIONS -->
+<h2>String Functions</h2>
+<div class="box">
+    <input type="text" id="str" placeholder="Enter a string">
+    <button onclick="reverse()">Reverse</button>
+    <button onclick="countChar()">Count Characters</button>
+    <button onclick="capitalize()">Capitalize Words</button>
+    <div class="result" id="strResult"></div>
+</div>
+
+<!-- ARRAY FUNCTIONS -->
+<h2>Array Functions</h2>
+<div class="box">
+    <input type="text" id="arr" placeholder="Enter numbers (ex: 1,2,3,4)">
+    <button onclick="findMaxMin()">Max & Min</button>
+    <button onclick="sumArr()">Sum</button>
+    <button onclick="filterArr()">Filter > 10</button>
+    <div class="result" id="arrResult"></div>
+</div>
+
+<!-- MATH FUNCTIONS -->
+<h2>Math Functions</h2>
+<div class="box">
+    <input type="number" id="num" placeholder="Enter a number">
+    <button onclick="calcFactorial()">Factorial</button>
+    <button onclick="checkPrime()">Prime?</button>
+    <button onclick="fib()">Fibonacci</button>
+    <div class="result" id="mathResult"></div>
+</div>
+
+<script>
+    // STRING
+    function reverse() {
+        let str = document.getElementById("str").value;
+        document.getElementById("strResult").textContent =
+            str.split("").reverse().join("");
+    }
+
+    function countChar() {
+        let str = document.getElementById("str").value;
+        document.getElementById("strResult").textContent =
+            "Characters: " + str.length;
+    }
+
+    function capitalize() {
+        let str = document.getElementById("str").value;
+        let result = str.split(" ")
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ");
+        document.getElementById("strResult").textContent = result;
+    }
+
+    // ARRAY
+    function getArray() {
+        return document.getElementById("arr").value
+            .split(",")
+            .map(Number);
+    }
+
+    function findMaxMin() {
+        let arr = getArray();
+        document.getElementById("arrResult").textContent =
+            "Max: " + Math.max(...arr) + " | Min: " + Math.min(...arr);
+    }
+
+    function sumArr() {
+        let arr = getArray();
+        let sum = arr.reduce((a, b) => a + b, 0);
+        document.getElementById("arrResult").textContent =
+            "Sum: " + sum;
+    }
+
+    function filterArr() {
+        let arr = getArray();
+        let filtered = arr.filter(n => n > 10);
+        document.getElementById("arrResult").textContent =
+            "Filtered (>10): " + filtered.join(", ");
+    }
+
+    // MATH
+    function calcFactorial() {
+        let n = Number(document.getElementById("num").value);
+        let f = 1;
+        for (let i = 1; i <= n; i++) f *= i;
+        document.getElementById("mathResult").textContent =
+            "Factorial: " + f;
+    }
+
+    function checkPrime() {
+        let n = Number(document.getElementById("num").value);
+        if (n <= 1) {
+            document.getElementById("mathResult").textContent = "Not Prime";
+            return;
+        }
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i === 0) {
+                document.getElementById("mathResult").textContent = "Not Prime";
+                return;
+            }
+        }
+        document.getElementById("mathResult").textContent = "Prime Number";
+    }
+
+    function fib() {
+        let n = Number(document.getElementById("num").value);
+        let f = [0, 1];
+        for (let i = 2; i < n; i++) {
+            f[i] = f[i - 1] + f[i - 2];
+        }
+        document.getElementById("mathResult").textContent =
+            "Fibonacci: " + f.slice(0, n).join(", ");
+    }
+</script>
+
+</body>
+</html>
